@@ -6,7 +6,7 @@ provider "azurerm" {
 # Resource group module
 
 module "resource-group" {
-  source              = "./modules/resource-group"
+  source              = "git::https://github.com/chandanaputtap/Terraform_3tier_infra.git//modules/resource-group?ref=main"
   resource_group_name = var.resource_group_name
   location            = var.location
 }
@@ -15,7 +15,7 @@ module "resource-group" {
 # Network module
 
 module "network" {
-  source              = "./modules/network"
+  source              = "git::https://github.com/chandanaputtap/Terraform_3tier_infra.git//modules/network?ref=main"
   resource_group_name = module.resource-group.name
   location            = var.location
   vnet_name           = var.vnet_name
@@ -27,7 +27,7 @@ module "network" {
 # NSG module
 
 module "vmss_nsg" {
-  source              = "./modules/nsg"
+  source              = "git::https://github.com/chandanaputtap/Terraform_3tier_infra.git//modules/nsg?ref=main"
   name                = "vmss-nsg"
   location            = var.location
   resource_group_name = module.resource-group.name
@@ -58,7 +58,7 @@ data "azurerm_key_vault_secret" "vm_password" {
 # VMSS module
 
 module "vmss" {
-  source              = "./modules/vmss"
+  source              = "git::https://github.com/chandanaputtap/Terraform_3tier_infra.git//modules/vmss?ref=main"
   resource_group_name = module.resource-group.name
   location            = var.location
   vmss_name           = var.vmss_name
@@ -83,7 +83,7 @@ resource "azurerm_subnet_network_security_group_association" "vmss_subnet_nsg" {
 # Load balancer module
 
 module "loadbalancer" {
-  source              = "./modules/loadbalancer"
+  source              = "git::https://github.com/chandanaputtap/Terraform_3tier_infra.git//modules/loadbalancer?ref=main"
   resource_group_name = module.resource-group.name
   location            = var.location
   lb_name             = var.lb_name
